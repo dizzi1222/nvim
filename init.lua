@@ -223,6 +223,10 @@ vim.keymap.set("n", "<leader>D", function()
 end, { desc = "🔌 Toggle Plugins (Opencode/Avante/Claude/etc)" })
 
 -- 󰧑 󰮮 Optimización para AI completions multi-línea
-vim.opt.updatetime = 100 -- Respuesta más rápida (default: 4000ms)
+-- ⚠️ [dizzi 2026-12-11] 100 → 500. Con updatetime=100 CursorHold dispara 10x/s en
+-- reposo: eso alimentaba el autocmd de neocursor (cursorhold_normal) y hacía pedir
+-- sugerencias a Cursor cada ~1.5s SOLO por leer, además de reevaluar LSP/hover de
+-- LazyVim 10 veces por segundo. Ver diagnóstico en lua/plugins/neocursor.lua.
+vim.opt.updatetime = 500 -- default: 4000ms; 100 era demasiado agresivo
 vim.opt.scrolloff = 8 -- Más contexto visible
 vim.opt.synmaxcol = 500 -- Más columnas para análisis

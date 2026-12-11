@@ -34,9 +34,16 @@ return {
     -- 👻 [opt-in] Sugerencia predictiva en NORMAL (como Cursor al leer): dispara
     -- un request por cada pausa de lectura — consumo extra de cuota CppConfig.
     -- La cadencia la marca &updatetime, NO el debounce del plugin.
-    cursorhold_normal = true,
+    -- ⛔ [dizzi 2026-12-11] APAGADO: con updatetime=100 pedía una sugerencia cada
+    -- ~1.5s SOLO por leer (sin teclear) y el backend de Cursor cortaba la conexión
+    -- (Errno 104/32 en :messages). Encendelo solo para una sesión puntual.
+    cursorhold_normal = false,
     show_hints = true,
-    debounce = 250, -- fallback 0.25s (default del plugin; irrelevante si llega CppConfig)
+    -- ⚠️ [dizzi 2026-12-11] 250 → 500: el log mostraba 71 REQ / 54 ABORT en 3 min
+    -- (76% del trabajo descartado por superseded). Cada request arma contexto con
+    -- el buffer + hasta 8 archivos × 200 líneas + diagnostics; a 250ms cada pausa
+    -- al tipear disparaba uno que se cancelaba enseguida.
+    debounce = 500, -- fallback 0.5s (default del plugin; irrelevante si llega CppConfig)
     -- 🎨 Tema de color del ghost text / diff (estilo NES). Mejor que un booleano:
     nes_colors = "classic", -- classic | pywal | none
   },
