@@ -22,7 +22,7 @@
 --    • deepseek: DEEPSEEK_API_KEY                      → variable de entorno
 --    • openrouter: COMENTADO completo (L390-L417)
 --
--- AUTOCOMPLETADO (Cursor Tab): ollama si up → claude (key) → gemini. Toggle: <leader>aS
+-- AUTOCOMPLETADO (Cursor Tab): ⛔ APAGADO POR DEFECTO (frenaba nvim). Toggle: <leader>aS
 -- CURSOR/APPLY: usa el MISMO agente ACP activo (opencode ahora).
 -- =============================================================================
 return {
@@ -587,12 +587,13 @@ return {
           return "claude"
         end)(),
         -- ✨ AUTOCOMPLETADO (Cursor Tab). NUNCA puede ser un provider ACP: necesita
-        --    completions streaming. Prioridad: ollama local (gratis) → claude (API key) → gemini.
+        --    completions streaming.
+        -- 🔧 [dizzi 2026-12-11] DESACTIVADO en `behaviour.auto_suggestions` (abajo) porque
+        --    cada request manda el archivo completo y hacía nvim lentísimo.
+        --    Reactivar puntualmente con <leader>aS (toggle registrado en mappings.toggle).
+        --    Además se quitó el `vim.fn.system(curl -m 1 ...)` del startup: era bloqueante
+        --    (hasta ~1s) solo para elegir provider, y sin sugerencias no hace falta.
         auto_suggestions_provider = (function()
-          local ok = vim.fn.system({ "curl", "-s", "-m", "1", "http://127.0.0.1:11434/api/tags" })
-          if vim.v.shell_error == 0 and ok and ok:match("models") then
-            return "ollama"
-          end
           if os.getenv("ANTHROPIC_API_KEY") and os.getenv("ANTHROPIC_API_KEY") ~= "" then
             return "claude"
           end
@@ -619,10 +620,10 @@ return {
         -- 🎨 COMPORTAMIENTO
         behaviour = {
           enable_cursor_planning_mode = true,
-          -- AUTO-SUGERENCIAS (Cursor Tab). El provider se elige solo:
-          --   ollama local (gratis) → claude (API key) → gemini (API key).
-          --   Toggle manual: <leader>as
-          auto_suggestions = true,
+          -- ⛔ [dizzi 2026-12-11] AUTO-SUGERENCIAS (Cursor Tab) APAGADAS POR DEFECTO.
+          --    Causa: el motor manda el archivo completo en cada request y frenaba nvim.
+          --    Para usarlas un rato: <leader>aS  (toggle.on). Toggle manual: <leader>aS
+          auto_suggestions = false,
           auto_suggestions_respect_ignore = true,
           disable_tools = true,
           minimize_diff = true,
@@ -690,7 +691,9 @@ return {
             -- default = "<leader>at", -- Abrir/cerrar sidebar
             debug = "<leader>aX", -- antes ad (Claude: diff deny)
             selection = "<leader>aT", -- antes aC (Claude: continue)
-            -- suggestion = "<leader>aS", -- ✅ Enciende/apaga las AUTO-SUGGESTIONS (usar en proyectos grandes para no gastar tokens Free)
+            -- ✅ [dizzi 2026-12-11] Re-habilitado el toggle: con auto_suggestions = false
+            --    por defecto, <leader>aS permite encenderlas SOLO cuando las quieras.
+            suggestion = "<leader>aS", -- Enciende/apaga las AUTO-SUGGESTIONS (usar en proyectos grandes para no gastar tokens Free)
             -- repomap = "<leader>aR",
           },
           files = {
