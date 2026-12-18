@@ -1,3 +1,10 @@
+-- 💀💀 [dizzi 2026-12-17] SUPERMAVEN MUERTO — NO REACTIVAR 💀💀
+-- El plan Free ya no existe (Supermaven fue absorbido por Cursor):
+--   · :SupermavenUseFree → "Please visit the following URL to set up Supermaven Pro"
+--   · log (~/.cache/nvim/supermaven-nvim.log): "Free Tier" + "Connection reset without
+--     closing handshake" en bucle → nunca llega ghost text.
+-- Reemplazo: neocursor (Tab / C-CR vía blink.lua). Codeium/neocodeium también muerto.
+--
 -- 🐐🗣️🔥️✍️ NO REQUIERE API: es completamente gratis -- ✍️ Activar con:SupermavenUseFree | AUTOCOMPLETADO 󰄭 .
 --
 return {

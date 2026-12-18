@@ -127,13 +127,60 @@ return {
       vim.cmd("nohlsearch")
     end, { noremap = true, desc = "NES: Limpiar o nohlsearch" })
 
-    -- S-Tab en NORMAL: rechazar NES
-    vim.keymap.set({ "n", "i", "v" }, "<S-Tab>", function()
+    -- S-Tab en NORMAL/VISUAL: rechazar NES (INSERT: dismiss_all más abajo)
+    vim.keymap.set({ "n", "v" }, "<S-Tab>", function()
       local ok, nes = pcall(require, "copilot-lsp.nes")
       if ok then
         nes.clear()
       end
     end, { noremap = true, desc = "NES: Rechazar" })
+
+    -- ⌨️ INSERT — mismo set que neocursor:
+    --   <Tab>     aceptar todo   → blink.lua (blink mapea <Tab> buffer-local)
+    --   <C-CR>    aceptar palabra · <M-Right> alternativa
+    --   <M-CR>    aceptar NES o, si no hay, la sugerencia inline (arriba accept_nes)
+    --   <S-Tab>/<Esc> descartar (inline + NES)
+    local function sug()
+      local ok, s = pcall(require, "copilot.suggestion")
+      return ok and s or nil
+    end
+    local function feed(k)
+      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(k, true, false, true), "n", false)
+    end
+    for _, lhs in ipairs({ "<C-CR>", "<M-Right>" }) do
+      vim.keymap.set("i", lhs, function()
+        local s = sug()
+        if s and s.is_visible() then
+          s.accept_word()
+        else
+          feed(lhs)
+        end
+      end, { noremap = true, silent = true, desc = "Copilot: Aceptar palabra" })
+    end
+    vim.keymap.set("i", "<M-CR>", function()
+      if accept_nes() then
+        return
+      end
+      local s = sug()
+      if s and s.is_visible() then
+        s.accept()
+      end
+    end, { noremap = true, silent = true, desc = "Copilot: Aceptar NES / inline" })
+    local function dismiss_all()
+      local s = sug()
+      if s and s.is_visible() then
+        s.dismiss()
+      end
+      local ok, nes = pcall(require, "copilot-lsp.nes")
+      if ok then
+        nes.clear()
+      end
+    end
+    vim.keymap.set("i", "<S-Tab>", dismiss_all, { noremap = true, silent = true, desc = "Copilot: Descartar" })
+    vim.keymap.set("i", "<Esc>", function()
+      dismiss_all()
+      feed("<Esc>")
+    end, { noremap = true, silent = true, desc = "Copilot: Descartar y salir" })
 
     -- 📊 Copilot Usage Overview (<leader>C / :CopilotUsage)
     local function copilot_usage()

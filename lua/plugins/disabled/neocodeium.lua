@@ -22,6 +22,10 @@ return {
         [".env"] = false,
       },
       single_line = { enabled = false }, -- mostrar la sugerencia completa multilinea
+      -- ⛔ [dizzi 2026-12-17] NO poner server.api_url: activa --enterprise_mode y el
+      -- server responde "sign-in has expired". El auth funciona sin él.
+      -- Sugerencias muertas: el binario (1.46.3) usa inference.codeium.com, que ya no
+      -- existe en DNS (NXDOMAIN también en 8.8.8.8). No es config local.
     })
 
     local neocodeium = require("neocodeium")
@@ -30,6 +34,8 @@ return {
     vim.keymap.set("i", "<A-f>", function()
       neocodeium.accept()
     end, { desc = "neocodeium: Aceptar sugerencia" })
+
+    -- <Tab> en INSERT: lo gestiona blink (keymap buffer-local) → ver blink.lua.
 
     -- Alt + w -> aceptar solo la siguiente palabra
     vim.keymap.set("i", "<A-w>", function()
