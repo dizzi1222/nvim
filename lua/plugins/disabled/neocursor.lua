@@ -78,6 +78,13 @@ return {
       accept,
       { noremap = true, silent = true, desc = "neocursor: accept/jump" }
     )
+    -- <C-CR> en INSERT: aceptar palabra a palabra (lo hacía Supermaven).
+    -- Sin sugerencia inline, deja pasar <C-CR> normal.
+    vim.keymap.set("i", "<C-CR>", function()
+      if not require("neocursor").accept_partial() then
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<C-CR>", true, false, true), "n", false)
+      end
+    end, { noremap = true, silent = true, desc = "neocursor: aceptar palabra" })
 
     -- 👻 Descartar ghost text / predicciones con <Esc> o <S-Tab> en NORMAL, INSERT y VISUAL
     -- Llama a dismiss() de Neocursor y limpia el estado de hlsearch.

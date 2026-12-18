@@ -127,10 +127,21 @@ return {
       ct.accept()
     end, { noremap = true, silent = true, desc = "cursortab: Aceptar (Alt-Enter)" })
 
-    -- <C-CR> en N/I/V: aceptar (alias extra, coherente con copilot.lua)
+    -- <C-CR> en N/V: aceptar (alias extra, coherente con copilot.lua)
     vim.keymap.set({ "n", "v" }, "<C-CR>", function()
       ct.accept()
     end, { noremap = true, silent = true, desc = "cursortab: Aceptar (Control-Enter)" })
+
+    -- ⌨️ INSERT — mismo set que neocursor. <Tab> aceptar → blink.lua.
+    -- <C-CR>/<M-Right>: aceptar palabra (partial_accept del plugin: palabra en
+    -- completado de fin de línea, línea en multilínea). Sin sugerencia → tecla normal.
+    for _, lhs in ipairs({ "<C-CR>", "<M-Right>" }) do
+      vim.keymap.set("i", lhs, function()
+        if not ct.partial_accept() then
+          vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(lhs, true, false, true), "n", false)
+        end
+      end, { noremap = true, silent = true, desc = "cursortab: Aceptar palabra" })
+    end
 
     -- <Tab> en N/I/V: aceptar (alias extra, coherente con copilot.lua)
     vim.keymap.set({ "n", "v" }, "<Tab>", function()
@@ -139,13 +150,15 @@ return {
 
     -- <S-Tab> en N/I/V: rechazar (set NES consistente). Envía el mismo evento
     -- "esc" que el <Esc> built-in (on_escape → daemon.send_event("esc")).
+    -- Módulo del daemon en el plugin actual: lua/cursortab/daemon.lua
+    -- (send_reject envía "esc" al daemon).
     local ct_daemon = require("cursortab.daemon")
     vim.keymap.set({ "n", "i", "v" }, "<S-Tab>", function()
-      ct_daemon.send_event("esc")
+      ct_daemon.send_reject()
     end, { noremap = true, silent = true, desc = "cursortab: Rechazar (S-Tab)" })
 
     vim.keymap.set({ "n" }, "<Esc>", function()
-      ct_daemon.send_event("esc")
+      ct_daemon.send_reject()
     end, { noremap = true, silent = true, desc = "cursortab: Rechazar (Esc)" })
 
     -- 📊 Mercury Usage Overview (<leader>M / :MercuryUsage)

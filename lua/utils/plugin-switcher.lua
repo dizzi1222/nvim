@@ -120,7 +120,7 @@ local PLUGINS_CONFIG = {
     category = "AI Completion",
   },
   supermaven = {
-    name = "Supermaven",
+    name = "Supermaven [💀]", -- plan Free cerrado (2026-12): pide Pro, websocket cortado
     icon = "󰓅",
     file = "supermaven.lua",
     repo = "supermaven-inc/supermaven-nvim",
@@ -133,7 +133,7 @@ local PLUGINS_CONFIG = {
     category = "AI Completion",
   },
   codeium = {
-    name = "Codeium",
+    name = "Codeium [💀]", -- servidores Windsurf/Codeium apagados (nov 2026)
     icon = "",
     file = "windsurf-codeium.lua",
     repo = "Exafunction/windsurf.nvim",
@@ -146,7 +146,7 @@ local PLUGINS_CONFIG = {
     category = "AI Completion",
   },
   neocodeium = {
-    name = "NeoCodeium",
+    name = "NeoCodeium [💀]", -- servidores apagados: inference.codeium.com NXDOMAIN (neocodeium#74)
     icon = "",
     file = "neocodeium.lua",
     category = "AI Completion",

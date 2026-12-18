@@ -53,7 +53,16 @@ return {
   },
   {
     "supermaven-inc/supermaven-nvim", -- 9/10 | Codeium: 2/10
-    enabled = true, -- Muy buen autocompletado, aunque le falte contexto general, recuerda conversaciones pasadas. GRATIS
+    -- 💀 [2026-12-17] MUERTO: plan Free cerrado (Cursor lo absorbió). :SupermavenUseFree
+    -- pide Pro y el websocket se corta ("Connection reset"). No reactivar → usar neocursor.
+    enabled = false, -- Muy buen autocompletado, aunque le falte contexto general, recuerda conversaciones pasadas. GRATIS
+  },
+  {
+    "monkoose/neocodeium", -- 8/10 | Autocompletado gratis Windsurf/Codeium, sin API key (solo :NeoCodeium auth)
+    -- 💀 [2026-12-17] MUERTO: Codeium/Windsurf apagó los servidores (nov 2026, neocodeium#74).
+    -- El auth funciona pero inference.codeium.com ya no existe (NXDOMAIN). No reactivar.
+    -- Gestionado por plugin-switcher via movimiento de archivo (como copilot/supermaven)
+    enabled = false, -- Keymaps con Alt (<A-f>/<A-w>/<A-a>), no pisa Tab. Ver el spec en plugins/
   },
   -- {
   --   "codota/tabnine-nvim", -- 1/10 | Codeium: 2/10
@@ -62,6 +71,7 @@ return {
   --  󱝆 Codeium / Windsurf Plugins for Neovim  .
   {
     "Exafunction/windsurf.nvim", -- 7.5/10 Codeium: 3/10 [autocritica!?]
+    -- 💀 [2026-12-17] MUERTO: repo archivado y servidores Codeium apagados (mismo caso que neocodeium).
     enabled = true, -- Buen autocompletado, Lo unico gratis de WINDSURF  . Lo del Webchat esta curioso, novedoso, es como tener un Opwenweb ui mas nerfeado.
   },
   -- 󰙯 Discord Presence plugin's for Neovim  .
